@@ -1,0 +1,46 @@
+{
+  "input_archive": "intermediate/scan_odometry_extracted.npz",
+  "output_points": "intermediate/sim_lidar_global_points_tf_corrected.npy",
+  "output_trajectory": "intermediate/sim_odometry_timestamped_tf_corrected.npy",
+  "output_scan_index": "intermediate/sim_lidar_scan_index_tf_corrected.npy",
+  "voxel_size_m": 0.03,
+  "minimum_valid_range_m": 1.0,
+  "maximum_valid_range_m": 15.0,
+  "minimum_valid_beams_per_scan": 50,
+  "lidar_offset_x_m": 3e-07,
+  "lidar_offset_y_m": -3.04e-07,
+  "lidar_yaw_offset_rad": 0.0,
+  "scan_count_total": 10016,
+  "scan_count_accepted": 9745,
+  "scan_count_rejected": 271,
+  "raw_valid_point_count": 7976599,
+  "voxel_point_count": 61196,
+  "map_x_statistics_m": {
+    "minimum": -1.652283120707942,
+    "maximum": 13.31700735382171,
+    "p01": -1.3457129133837666,
+    "p99": 12.963777350933833,
+    "extent": 14.969290474529652
+  },
+  "map_y_statistics_m": {
+    "minimum": -26.17976718081219,
+    "maximum": 8.082043737625952,
+    "p01": -25.625285900508235,
+    "p99": 7.771230106579186,
+    "extent": 34.261810918438144
+  },
+  "trajectory_x_statistics_m": {
+    "minimum": -1.0153246858328044,
+    "maximum": 9.252196158448976,
+    "p01": -1.007936180874253,
+    "p99": 9.188081393003559,
+    "extent": 10.26752084428178
+  },
+  "trajectory_y_statistics_m": {
+    "minimum": -24.856481316652403,
+    "maximum": 5.836719940384858,
+    "p01": -24.844698566604613,
+    "p99": 5.752168419481742,
+    "extent": 30.69320125703726
+  }
+}

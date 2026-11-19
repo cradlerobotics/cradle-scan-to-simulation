@@ -1,0 +1,96 @@
+# ============================================================
+# CRADLE restricted spatial and experimental data
+# These files require institutional clearance before sharing.
+# ============================================================
+
+restricted_data/e57/*
+restricted_data/usd/*
+restricted_data/rosbags/*
+restricted_data/screenshots/*
+restricted_data/derived_point_clouds/*
+
+# Keep empty placeholder directories
+!restricted_data/e57/.gitkeep
+!restricted_data/usd/.gitkeep
+!restricted_data/rosbags/.gitkeep
+!restricted_data/screenshots/.gitkeep
+!restricted_data/derived_point_clouds/.gitkeep
+
+# Physical point-cloud data
+*.e57
+*.las
+*.laz
+*.pcd
+*.ply
+*.pts
+*.xyz
+*.xyzrgb
+
+# OpenUSD environment and asset files
+*.usd
+*.usda
+*.usdc
+*.usdz
+
+# ROS 2 bags and databases
+*.db3
+metadata.yaml
+rosbag_data/
+rosbags/*
+!restricted_data/rosbags/.gitkeep
+
+# Derived numerical arrays
+*.npy
+*.npz
+
+# Restricted or revealing media
+*.webm
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Temporary analysis data
+intermediate/
+outputs/
+cache/
+tmp/
+temp/
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Local machine paths and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*

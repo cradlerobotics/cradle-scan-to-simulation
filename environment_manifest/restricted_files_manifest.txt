@@ -1,0 +1,31 @@
+CRADLE RESTRICTED DATA MANIFEST
+===============================
+
+These files are required for the complete workflow but are not included
+in this Git repository pending institutional and building-security approval.
+
+Expected local placement:
+
+restricted_data/e57/Scan_0.e57
+
+restricted_data/usd/CRADLE_Office_Model_working.usd
+
+restricted_data/usd/CRADLE_ScoutV2_Experiment.usd
+
+restricted_data/usd/robot_assets/scout_v2_robot_clean.usd
+
+restricted_data/rosbags/cradle_2d_camera_full_traversal_01/
+  cradle_2d_camera_full_traversal_01_0.db3
+  metadata.yaml
+
+Optional restricted materials:
+
+restricted_data/screenshots/
+restricted_data/derived_point_clouds/
+
+The complete collected OpenUSD asset hierarchy must remain beside
+CRADLE_Office_Model_working.usd exactly as produced by Isaac Sim's
+Collect and Save As operation.
+
+Do not rename internal collected-asset directories or referenced files.
+Do not commit restricted assets without formal release approval.

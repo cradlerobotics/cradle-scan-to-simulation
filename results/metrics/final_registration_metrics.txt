@@ -1,0 +1,20 @@
+CRADLE FINAL PHYSICALLY VALIDATED REGISTRATION METRICS
+========================================================================
+Primary E57 slice: floor + 0.70 m (070)
+Primary isotropic scale: 1.000
+Yaw: -90.651655 deg
+Translation X: 2.117468 m
+Translation Y: 0.681583 m
+E57 to simulation median: 0.036285 m
+E57 to simulation P95: 0.287804 m
+Simulation to E57 median: 0.153076 m
+Simulation to E57 P95: 0.642931 m
+Symmetric RMSE: 0.269864 m
+Symmetric trimmed RMSE: 0.194092 m
+Coverage at 0.10 m: 53.793%
+Coverage at 0.25 m: 81.288%
+Coverage at 0.50 m: 95.181%
+Sensitivity optimum by RMSE: 0.9850
+Sensitivity optimum by coverage: 0.9775
+
+Scale 1.000 is the primary physically validated result. Scale-optimised values are sensitivity results only.

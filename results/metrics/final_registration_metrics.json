@@ -1,0 +1,21 @@
+{
+  "primary_scale": 1.0,
+  "primary_slice_code": "070",
+  "e57_to_sim_median_m": 0.03628532746528279,
+  "e57_to_sim_p95_m": 0.28780426174782925,
+  "sim_to_e57_median_m": 0.15307621480593298,
+  "sim_to_e57_p95_m": 0.6429306887784221,
+  "symmetric_rmse_m": 0.26986418423244496,
+  "symmetric_trimmed_rmse_m": 0.19409209209659908,
+  "trim_limit_m": 0.5612394048717599,
+  "coverage_0_10": 0.5379265731348428,
+  "coverage_0_25": 0.812882094703765,
+  "coverage_0_50": 0.9518063425784004,
+  "e57_point_count": 22628,
+  "sim_point_count": 61196,
+  "registration_yaw_deg": -90.65165507456581,
+  "registration_translation_x_m": 2.117467519274107,
+  "registration_translation_y_m": 0.6815831074919275,
+  "best_sensitivity_scale_by_rmse": 0.985,
+  "best_sensitivity_scale_by_coverage": 0.9775
+}
