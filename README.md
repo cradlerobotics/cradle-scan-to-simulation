@@ -404,3 +404,23 @@ Citation details will be added after completion of the associated manuscript pub
 ## 21. Licence
 
 No open-source licence is granted for restricted spatial data. A software licence for the source code will be selected after institutional review and before public release.
+
+## Real-to-Simulation Image Comparison
+
+The repository includes a reproducible image-comparison workflow
+using Canny Edge-SSIM and ORB feature matching.
+
+Six real-world versus Isaac Sim image pairs were evaluated using
+the recovered Google Colab methodology.
+
+The analysis scripts and dependencies are:
+
+- `scripts/compare_real_sim_colab.py`
+- `requirements-image-comparison.txt`
+
+Full methodology, experimental results and limitations:
+
+- [Image comparison documentation](docs/image_comparison.md)
+
+Original images and generated visual outputs remain locally
+restricted pending institutional clearance.

@@ -94,3 +94,11 @@ Thumbs.db
 *.key
 credentials*
 secrets*
+
+.venv-image-comparison/
+
+/restricted_data/image_comparison_results/
+
+/restricted_data/colab_reproducibility/
+
+/restricted_data/compare_real_sim_colab_backup.py
