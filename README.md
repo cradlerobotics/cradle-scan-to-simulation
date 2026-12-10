@@ -426,21 +426,24 @@ The ten unique approved source images are included in
 `data/image_comparison/`. E57 scans, OpenUSD scenes and their associated
 assets remain restricted and are not included.
 
-### Quick start
+## Quick Start: Reproduce the Image-Comparison Experiments
 
-On Ubuntu 22.04:
+On Ubuntu 22.04, run these commands:
 
 ```bash
-sudo apt update
-sudo apt install -y git python3.10 python3.10-venv python3-pip
 git clone https://github.com/cradlerobotics/cradle-scan-to-simulation.git
 cd cradle-scan-to-simulation
-python3.10 -m venv .venv-image-comparison
-source .venv-image-comparison/bin/activate
-python -m pip install -r requirements-image-comparison.txt
-python scripts/compare_real_sim_colab.py
+bash setup_image_comparison.sh
+bash run_image_comparison.sh
 ```
 
+Cloning downloads the repository but does **not** install dependencies. The
+setup command checks for Python 3.10, creates or reuses the isolated
+`.venv-image-comparison` environment, installs and verifies the required
+packages, and checks the public image checksums. The run command uses that
+environment to reproduce all six experiments and prints the generated
+results directory.
+
 See the [complete image-comparison reproducibility guide](docs/image_comparison.md)
-for the experiment manifest, methodology, reference values, output files,
-checksums, and troubleshooting.
+for system requirements, methods, reference values, outputs, checksums, and
+troubleshooting.

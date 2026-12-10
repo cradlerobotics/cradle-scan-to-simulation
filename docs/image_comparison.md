@@ -29,41 +29,79 @@ The exact Python package requirements are in
 [`requirements-image-comparison.txt`](../requirements-image-comparison.txt).
 The comparison script does not use ROS 2 or Isaac Sim.
 
-## Clone and install
+## System requirements and quick start
 
-On Ubuntu 22.04, install Git and Python:
+- Ubuntu 22.04 on Linux.
+- Python 3.10 and the `python3.10-venv` module.
+- Internet access for the first dependency installation.
+- The public image data included in the repository clone.
 
-```bash
-sudo apt update
-sudo apt install -y git python3.10 python3.10-venv python3-pip
-```
-
-Clone the public repository and enter it:
+Run these four commands from a terminal:
 
 ```bash
 git clone https://github.com/cradlerobotics/cradle-scan-to-simulation.git
 cd cradle-scan-to-simulation
+bash setup_image_comparison.sh
+bash run_image_comparison.sh
 ```
 
-Create an isolated Python 3.10 environment and install the pinned
-comparison dependencies:
+Cloning downloads the repository but does not install dependencies. The
+setup script creates or safely reuses `.venv-image-comparison`, installs
+the dependencies from `requirements-image-comparison.txt`, checks their
+versions, validates the manifest, and verifies all ten image checksums.
+The run script then uses that virtual environment to execute E01 through
+E06.
+
+The setup script does not use `sudo` or install system packages. If Python
+3.10 is missing on Ubuntu 22.04, install it manually:
 
 ```bash
-python3.10 -m venv .venv-image-comparison
+sudo apt update
+sudo apt install -y python3.10 python3.10-venv python3-pip
+```
+
+If Python exists but its venv module is missing, install that module
+manually:
+
+```bash
+sudo apt update
+sudo apt install -y python3.10-venv
+```
+
+After setup, the virtual environment may also be activated manually:
+
+```bash
 source .venv-image-comparison/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-image-comparison.txt
 ```
 
-Optionally confirm the active interpreter and core package versions:
+Expected package versions are Python 3.10.x, OpenCV 4.10.0
+(`opencv-python` 4.10.0.84), NumPy 1.26.4, SciPy 1.11.4,
+scikit-image 0.22.0, and Matplotlib 3.7.5.
 
-```bash
-python --version
-python -c "import cv2, numpy, scipy, skimage; print('OpenCV', cv2.__version__); print('NumPy', numpy.__version__); print('SciPy', scipy.__version__); print('scikit-image', skimage.__version__)"
+Typical setup output includes:
+
+```text
+Setting up image-comparison environment...
+Detected Ubuntu 22.04...
+Found Python 3.10...
+Python venv module is available.
+Creating isolated environment: .../.venv-image-comparison
+Installing dependencies from .../requirements-image-comparison.txt...
+Verified opencv-python 4.10.0.84.
+Verified numpy 1.26.4.
+Verified scipy 1.11.4.
+Verified scikit-image 0.22.0.
+Verified matplotlib 3.7.5.
+Verifying all ten published image checksums...
+Verified experiment manifest (E01-E06, ten unique images).
+Setup complete.
 ```
 
-Expected versions are Python 3.10.x, OpenCV 4.10.0, NumPy 1.26.4,
-SciPy 1.11.4, and scikit-image 0.22.0.
+The first setup installs dependencies. Re-running it reuses the isolated
+environment and verifies the dependencies and dataset again; it does not
+delete or recreate an existing environment. An existing incomplete,
+non-isolated, or non-Python-3.10 environment is left untouched and reported
+as an error rather than replaced.
 
 ## Public dataset and experiment manifest
 
@@ -138,21 +176,23 @@ geometric error or a percentage of physically correct pixels.
 Cross-checking enforces mutual descriptor matching. It does not perform
 RANSAC or geometric verification: these matches are **not inliers**.
 
-## Run all six experiments
+## Run and expected results
 
-From the repository root, with the virtual environment activated, run:
+The four-command quick start above runs the setup and analysis scripts.
+To rerun the analysis after setup, use:
 
 ```bash
-python scripts/compare_real_sim_colab.py
+bash run_image_comparison.sh
 ```
 
-The script validates every input checksum against the manifest before
-analysis. It runs E01 through E06 and creates a new, UTC-timestamped run
-directory under `results/image_comparison/`. Each run uses a previously
-unused directory; the script does not overwrite prior results.
+Each run verifies the SHA-256 file and manifest before starting the
+analysis. It creates a new UTC-timestamped directory under
+`results/image_comparison/`; existing run directories are preserved and
+never overwritten. Running the command again creates a separate run with
+a different timestamp.
 
-Expected terminal summary format (the actual keypoint counts are printed
-for each run):
+The run command prints the verified image checksums followed by a summary
+like this (and prints the full generated directory path):
 
 ```text
 Real-to-simulation image-comparison experiments
@@ -167,8 +207,8 @@ All six experiments completed successfully.
 ```
 
 The keypoint counts shown are the observed counts for the approved inputs
-with ORB limited to 1000 features. The output directory timestamp varies
-by run.
+with ORB limited to 1000 features. The output directory timestamp and
+absolute repository path vary by machine and run.
 
 ## Results and figures
 
@@ -224,11 +264,27 @@ experiments above.
 
 ## Troubleshooting
 
+- **Python 3.10 is missing:** on Ubuntu 22.04, install it with
+  `sudo apt update` followed by
+  `sudo apt install -y python3.10 python3.10-venv python3-pip`, then rerun
+  `bash setup_image_comparison.sh`.
+- **The venv module is missing:** install it with
+  `sudo apt update` followed by
+  `sudo apt install -y python3.10-venv`, then rerun setup. The setup script
+  itself never invokes `sudo` or installs system packages.
+- **The existing environment is incomplete or not isolated:** setup does
+  not delete or replace it. Preserve it and run setup from a clean clone,
+  or have your local environment administrator resolve the environment
+  conflict before retrying.
+- **Dependency installation or version verification fails:** check network
+  access, ensure Python 3.10 is active, and run
+  `bash setup_image_comparison.sh` again. The script reports any package
+  whose installed version differs from the validated version.
 - **A checksum mismatch is reported:** verify the file with
   `sha256sum -c data/image_comparison/SHA256SUMS` from the repository root.
   Do not edit the manifest to accept an unverified replacement.
 - **An input is missing:** confirm that the repository clone includes
-  `data/image_comparison/images/` and `manifest.json`.
+  `data/image_comparison/images/`, `manifest.json`, and `SHA256SUMS`.
 - **An import fails:** activate `.venv-image-comparison` and reinstall from
   `requirements-image-comparison.txt` using the commands above.
 - **The output directory already exists:** normal runs create a new
