@@ -2,7 +2,7 @@
 
 Reproducible workflow for CRADLE indoor-environment reconstruction, NVIDIA Isaac Sim deployment, ROS 2 teleoperation and sensing, and physical-to-simulated LiDAR fidelity evaluation.
 
-> **Repository status:** This repository is under active preparation. Detailed spatial data and experiment recordings are excluded pending institutional and building-security approval. See [Restricted data](#restricted-data) before attempting the complete workflow.
+> **Repository status:** This public repository provides the CRADLE scan-to-simulation analysis scripts, configuration metadata, numerical results, and reproducibility documentation. The original E57 scans and OpenUSD scenes, including their associated assets, are not distributed because their release has not been authorised. Reproducing the complete experimental workflow requires authorised access to these inputs.
 
 ## 1. Overview
 
@@ -333,17 +333,17 @@ results/scale_sensitivity.json
 
 ## 16. Analysis stages
 
-| Script | Purpose |
-|---|---|
-| `01_inspect_inputs.py` | Validates E57 and ROS-bag metadata and topic counts. |
-| `02_extract_laserscan_odometry.py` | Extracts LaserScan and odometry without loading camera images into memory. |
-| `03b_extract_tf_tree.py` | Recovers recorded TF edges and the LiDAR extrinsic transform. |
-| `03c_build_sim_lidar_map_tf_corrected.py` | Builds the TF-corrected global simulated LiDAR map. |
-| `04_inspect_e57_floor_levels.py` | Detects the dominant floor level from the E57 vertical distribution. |
-| `04b_extract_e57_candidate_slices.py` | Extracts candidate horizontal E57 structural slices. |
-| `05_register_e57_to_sim.py` | Performs coarse SE(2) alignment and ICP refinement. |
-| `06_scale_sensitivity.py` | Evaluates constrained isotropic scales from 0.970 to 1.030. |
-| `07_generate_paper_figures.py` | Generates the final paper figures and source numerical files. |
+| Script                                      | Purpose                                                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| `01_inspect_inputs.py`                    | Validates E57 and ROS-bag metadata and topic counts.                       |
+| `02_extract_laserscan_odometry.py`        | Extracts LaserScan and odometry without loading camera images into memory. |
+| `03b_extract_tf_tree.py`                  | Recovers recorded TF edges and the LiDAR extrinsic transform.              |
+| `03c_build_sim_lidar_map_tf_corrected.py` | Builds the TF-corrected global simulated LiDAR map.                        |
+| `04_inspect_e57_floor_levels.py`          | Detects the dominant floor level from the E57 vertical distribution.       |
+| `04b_extract_e57_candidate_slices.py`     | Extracts candidate horizontal E57 structural slices.                       |
+| `05_register_e57_to_sim.py`               | Performs coarse SE(2) alignment and ICP refinement.                        |
+| `06_scale_sensitivity.py`                 | Evaluates constrained isotropic scales from 0.970 to 1.030.                |
+| `07_generate_paper_figures.py`            | Generates the final paper figures and source numerical files.              |
 
 Diagnostic scripts retained for traceability:
 
@@ -395,7 +395,7 @@ Use the supplied virtual environment and `requirements.txt`; do not mix the syst
 
 ## 19. Data governance
 
-Do not commit, upload, or redistribute detailed CRADLE spatial assets until the required institutional and building-security approval is documented. This includes E57 scans, collected USD scenes, textures, assembled experiment stages, ROS bags, derived point clouds, environment screenshots, and recordings capable of reconstructing the restricted layout.
+The CRADLE scan-to-simulation analysis scripts, configuration metadata, numerical evaluation results, and reproducibility documentation are authorised for public release. The original E57 scans and OpenUSD scenes, including associated textures, referenced assets, and collected environment files, remain restricted and are not distributed through this repository. Reproducing the complete scan-to-simulation workflow requires authorised access to these excluded inputs. Public availability of the analysis code does not grant permission to redistribute the restricted source assets.
 
 ## 20. Citation
 
@@ -403,7 +403,7 @@ Citation details will be added after completion of the associated manuscript pub
 
 ## 21. Licence
 
-No open-source licence is granted for restricted spatial data. A software licence for the source code will be selected after institutional review and before public release.
+The repository is publicly accessible for research transparency and reproducibility. No open-source software licence has yet been assigned. Public availability does not automatically grant permission to reuse, modify, or redistribute the source code. The original E57 scans and OpenUSD scenes, including their associated assets, are excluded from this repository and remain subject to institutional and project-specific restrictions. Any future software licensing decision will be made following the appropriate institutional review.
 
 ## Real-to-Simulation Image Comparison
 
@@ -422,5 +422,25 @@ Full methodology, experimental results and limitations:
 
 - [Image comparison documentation](docs/image_comparison.md)
 
-Original images and generated visual outputs remain locally
-restricted pending institutional clearance.
+The ten unique approved source images are included in
+`data/image_comparison/`. E57 scans, OpenUSD scenes and their associated
+assets remain restricted and are not included.
+
+### Quick start
+
+On Ubuntu 22.04:
+
+```bash
+sudo apt update
+sudo apt install -y git python3.10 python3.10-venv python3-pip
+git clone https://github.com/cradlerobotics/cradle-scan-to-simulation.git
+cd cradle-scan-to-simulation
+python3.10 -m venv .venv-image-comparison
+source .venv-image-comparison/bin/activate
+python -m pip install -r requirements-image-comparison.txt
+python scripts/compare_real_sim_colab.py
+```
+
+See the [complete image-comparison reproducibility guide](docs/image_comparison.md)
+for the experiment manifest, methodology, reference values, output files,
+checksums, and troubleshooting.
